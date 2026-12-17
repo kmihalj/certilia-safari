@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Privatni ključ ostaje na kartici.
+Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certilia Gen2 kartice u **Safariju, Google Chromeu i Microsoft Edgeu**. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Jedna aktivacija kartice vrijedi za sva tri preglednika. Privatni ključ ostaje na kartici.
 
 ## Zadnje izdanje
 

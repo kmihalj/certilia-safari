@@ -2,7 +2,7 @@
 
 [Croatian version - Hrvatska verzija](README.hr.md)
 
-Use the identification certificate on a Certilia Gen2 card to sign in to websites in Safari. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available to Safari. The private key stays on the card.
+Use the identification certificate on a Certilia Gen2 card to sign in to websites on macOS in **Safari, Google Chrome, and Microsoft Edge**. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available through macOS. One card activation covers all three browsers. The private key stays on the card.
 
 ## Latest release
 
@@ -21,7 +21,7 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 1. Download the DMG from the [Latest release](#latest-release) section.
 2. If you are updating an installed copy, first choose **Quit Certilia for Safari** from the app menu or the card icon's menu. Then open the `.dmg`, drag **Certilia for Safari** into **Applications**, and choose **Replace**.
 3. Open **Certilia for Safari** from **Applications**. The app checks whether it can load AKD Certilia Middleware. You can leave the Certilia Client window closed.
-4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can close the window. Activate the card again after replacing the card or renewing its certificate.
+4. Connect your reader, insert your card and click **Activate Card**. Once the app confirms activation, you can close the window. Activate the card again after replacing the card or renewing its certificate.
 
 ## Menu bar
 
@@ -35,15 +35,15 @@ The app follows the Croatian or English language preference in macOS. To set the
 
 ## Signing in
 
-1. Keep the card inserted and open the service in Safari. On Kosjenka, click **Autentikacija putem certifikata**. In Croatia's e-Građani system, select the appropriate Certilia credential and then **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
-2. If Safari asks for a certificate, choose the Certilia identification certificate and click **Continue**.
+1. Keep the card inserted and open the service in Safari, Chrome, or Edge. On Kosjenka, click **Autentikacija putem certifikata**. In Croatia's e-Građani system, select the appropriate Certilia credential and then **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
+2. When the browser asks for a certificate, choose the Certilia identification certificate and confirm your choice.
 3. Enter the card's **identification PIN** in the macOS dialog. The field may be labelled **Password**. The service may request more than one signature, in which case macOS can prompt more than once.
 4. On Kosjenka, reaching the new-password form confirms that certificate authentication worked.
 
-## If Safari does not offer a certificate
+## If the browser does not offer a certificate
 
 - Check that Certilia Client can see the card. Leave one supported card inserted and click **Activate Card** again.
-- Try a fresh Safari Private Browsing window. If the app says macOS has not loaded the extension, check **Smart Card Readers** under **System Settings → General → Login Items & Extensions**. [Apple's extension settings guide](https://support.apple.com/en-euro/guide/mac-help/mtusr003/27/mac/27)
+- Try a fresh private window or quit and reopen the browser. If the app says macOS has not loaded the extension, check **Smart Card Readers** under **System Settings → General → Login Items & Extensions**. [Apple's extension settings guide](https://support.apple.com/en-euro/guide/mac-help/mtusr003/27/mac/27)
 
 ## Uninstalling
 

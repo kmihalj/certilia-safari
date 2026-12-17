@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Certilia Middleware upravlja karticom, a CryptoTokenKit izlaže identitet Safariju. Privatni ključ ostaje na kartici.
+Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certilia Gen2 kartice u **Safariju, Google Chromeu i Microsoft Edgeu**. Certilia Middleware upravlja karticom, a CryptoTokenKit čini identitet dostupnim preglednicima kroz macOS. Jedna aktivacija kartice vrijedi za sva tri preglednika. Privatni ključ ostaje na kartici.
 
 ## Zadnje izdanje
 
@@ -21,7 +21,7 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 1. Preuzmi DMG iz odjeljka [Zadnje izdanje](#zadnje-izdanje).
 2. Ako nadograđuješ postojeću kopiju, najprije odaberi **Zatvori Certilia for Safari** u izborniku aplikacije ili u izborniku ikone kartice. Zatim otvori `.dmg`, povuci **Certilia for Safari** u **Applications** i potvrdi zamjenu.
 3. Otvori **Certilia for Safari** iz mape **Applications**. Aplikacija provjerava može li učitati AKD Certilia Middleware. Prozor Certilia Clienta može ostati zatvoren.
-4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti prozor. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
+4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon potvrde aktivacije možeš zatvoriti prozor. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
 
 ## Traka izbornika
 
@@ -35,15 +35,15 @@ Aplikacija se prikazuje na hrvatskom ili engleskom prema jezičnim postavkama ma
 
 ## Prijava
 
-1. Ostavi karticu u čitaču i u Safariju otvori uslugu. Na Kosjenki klikni **Autentikacija putem certifikata**. U e-Građanima odaberi odgovarajuću Certilia vjerodajnicu i opciju **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
-2. Ako Safari ponudi popis certifikata, odaberi Certilia identifikacijski certifikat i klikni **Nastavi**.
+1. Ostavi karticu u čitaču i otvori uslugu u Safariju, Chromeu ili Edgeu. Na Kosjenki klikni **Autentikacija putem certifikata**. U e-Građanima odaberi odgovarajuću Certilia vjerodajnicu i opciju **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
+2. Kad preglednik zatraži certifikat, odaberi Certilia identifikacijski certifikat i potvrdi odabir.
 3. U sistemski dijalog upiši **identifikacijski PIN kartice**. Polje se može zvati **Zaporka**. Usluga može zatražiti više od jednog potpisa pa se PIN dijalog može ponoviti.
 4. Na Kosjenki je za probu dovoljno da se otvori obrazac za novu zaporku.
 
-## Ako Safari ne ponudi certifikat
+## Ako preglednik ne ponudi certifikat
 
 - U Certilia Clientu provjeri vidi li se kartica. Ostavi umetnutu jednu podržanu karticu pa ponovno klikni **Aktiviraj karticu**.
-- Pokušaj iz novog privatnog prozora Safarija. Ako aplikacija javlja da macOS nije učitao dodatak, provjeri kategoriju **Čitači pametnih kartica / Smart Card Readers** u **Postavke sustava → Općenito → Stavke prijave i proširenja**. [Appleove upute za proširenja](https://support.apple.com/hr-hr/guide/mac-help/mtusr003/mac)
+- Otvori novi privatni prozor ili zatvori pa ponovno pokreni preglednik. Ako aplikacija javlja da macOS nije učitao dodatak, provjeri kategoriju **Čitači pametnih kartica / Smart Card Readers** u **Postavke sustava → Općenito → Stavke prijave i proširenja**. [Appleove upute za proširenja](https://support.apple.com/hr-hr/guide/mac-help/mtusr003/mac)
 
 ## Uklanjanje
 
