@@ -69,6 +69,11 @@ static BOOL IsAuthenticMiddleware(void) {
 }
 
 static BOOL LoadModule(NSError **error) {
+    if (![[NSFileManager defaultManager] fileExistsAtPath:@(MiddlewarePath)]) {
+        SetFailure(error, TKErrorCodeCommunicationError,
+                   NSLocalizedString(@"card.middleware-missing", nil));
+        return NO;
+    }
     if (Module) {
         return YES;
     }
@@ -251,6 +256,12 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
 @end
 
 @implementation CertiliaCard
+
++ (BOOL)checkMiddlewareWithError:(NSError **)error {
+    @synchronized(self) {
+        return LoadModule(error);
+    }
+}
 
 + (instancetype)readIdentificationCard:(NSError **)error {
     @synchronized(self) {

@@ -12,6 +12,7 @@ NSData * _Nullable CertiliaECDSAToDER(NSData *signature);
 @property (nonatomic, readonly) CK_SLOT_ID slot;
 @property (nonatomic, readonly) NSData *keyID;
 
++ (BOOL)checkMiddlewareWithError:(NSError **)error;
 + (nullable instancetype)readIdentificationCard:(NSError **)error;
 - (nullable NSNumber *)authenticate:(NSString *)pin error:(NSError **)error;
 - (nullable NSData *)signDigest:(NSData *)digest

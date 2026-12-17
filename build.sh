@@ -20,6 +20,16 @@ include_dir="$("$pkgconfig" --variable=includedir p11-kit-1)/p11-kit-1"
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
 
 mkdir -p "$plugin/Contents/MacOS" "$plugin/Contents/Resources" "$app/Contents/MacOS" "$app/Contents/Resources"
+icon_build="$(mktemp -d /private/tmp/certilia-icon.XXXXXX)"
+trap 'rm -rf -- "$icon_build"' EXIT
+catalog="$icon_build/Assets.xcassets"
+mkdir -p "$catalog"
+iconutil -c iconset "$src/Resources/AppIcon.icns" -o "$icon_build/AppIcon.iconset"
+mv "$icon_build/AppIcon.iconset" "$catalog/AppIcon.appiconset"
+cp "$src/Resources/AppIcon.json" "$catalog/AppIcon.appiconset/Contents.json"
+xcrun actool --platform macosx --minimum-deployment-target 26.0 --app-icon AppIcon \
+    --output-partial-info-plist "$icon_build/icons.plist" \
+    --compile "$app/Contents/Resources" "$catalog" >&2
 for resources in "$app/Contents/Resources" "$plugin/Contents/Resources"; do
     cp -R "$src/Resources/en.lproj" "$src/Resources/hr.lproj" "$resources/"
 done
@@ -33,9 +43,10 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key><string>CertiliaCTKHost</string>
     <key>CFBundleName</key><string>Certilia for Safari</string>
     <key>CFBundleIconFile</key><string>AppIcon.icns</string>
+    <key>CFBundleIconName</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.1.1</string>
-    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>0.1.2</string>
+    <key>CFBundleVersion</key><string>3</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>NSHighResolutionCapable</key><true/>
@@ -50,8 +61,8 @@ cat > "$plugin/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key><string>CertiliaCTK</string>
     <key>CFBundleName</key><string>Certilia Gen2 CTK</string>
     <key>CFBundlePackageType</key><string>XPC!</string>
-    <key>CFBundleShortVersionString</key><string>0.1.1</string>
-    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>0.1.2</string>
+    <key>CFBundleVersion</key><string>3</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>LSMinimumSystemVersion</key><string>26.0</string>
     <key>NSExtension</key><dict>
@@ -67,7 +78,8 @@ PLIST
 flags=(-arch arm64 -isysroot "$sdk" -mmacosx-version-min=26.0 -fobjc-arc
        -Wall -Wextra -Wno-unused-parameter -fvisibility=hidden -I "$include_dir"
        -framework Foundation -framework CryptoTokenKit -framework Security)
-xcrun clang "${flags[@]}" -framework AppKit "$src/Host.m" "$src/CertiliaCard.m" -o "$app/Contents/MacOS/CertiliaCTKHost"
+xcrun clang "${flags[@]}" -framework AppKit "$src/Host.m" "$src/AboutWindow.m" \
+    "$src/CertiliaCard.m" -o "$app/Contents/MacOS/CertiliaCTKHost"
 xcrun clang "${flags[@]}" -fapplication-extension -Wl,-e,_NSExtensionMain \
     "$src/Token.m" "$src/CertiliaCard.m" -o "$plugin/Contents/MacOS/CertiliaCTK"
 codesign --force --sign - --entitlements "$src/Token.entitlements" "$plugin"

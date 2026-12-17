@@ -10,7 +10,7 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 
 ## Izgradnja iz izvornog koda
 
-Potreban je Apple Silicon Mac s macOS-om 26 ili novijim, Xcode ili Command Line Tools te Homebrew.
+Potreban je Apple Silicon Mac s macOS-om 26 ili novijim, Xcode i Homebrew.
 
 ```bash
 brew install p11-kit pkgconf

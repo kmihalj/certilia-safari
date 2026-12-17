@@ -12,10 +12,12 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 
 ## Instalacija
 
+**Prvo pokretanje.** Izdanje ima ad hoc potpis, bez Apple Developer ID potpisa i ovjere (notarizacije). Ako macOS blokira prvo otvaranje, provjeri da je DMG preuzet sa službene stranice izdanja ovog projekta. Zatim u **Postavke sustava → Privatnost i sigurnost** odobri aplikaciju preko **Otvori svejedno / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/hr-hr/102445)
+
 1. Otvori najnovije GitHub izdanje i preuzmi datoteku koja završava na `-arm64.dmg`. [GitHub izdanja](https://github.com/kmihalj/certilia-safari/releases)
 2. Otvori `.dmg` i povuci **Certilia for Safari** u **Applications**. Ako tamo već postoji probna kopija iste aplikacije, zatvori je i zamijeni pri kopiranju.
-3. Otvori **Certilia for Safari** iz mape **Applications**. Ovo je razvojno izdanje s lokalnim potpisom bez Appleove notarizacije. Ako macOS blokira prvo otvaranje, a provjerio si podrijetlo preuzete datoteke, u **Postavke sustava → Privatnost i sigurnost** odobri samo tu aplikaciju preko **Svejedno otvori / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/hr-hr/102445)
-4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti aplikaciju. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
+3. Otvori **Certilia for Safari** iz mape **Applications**. Aplikacija provjerava može li učitati AKD Certilia Middleware. Prozor Certilia Clienta može ostati zatvoren.
+4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti prozor. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
 
 ## Jezik aplikacije
 

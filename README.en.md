@@ -12,10 +12,12 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 
 ## Installation
 
+**First launch.** This preview is ad hoc signed, without an Apple Developer ID signature or notarization. If macOS blocks first launch, verify that you downloaded the DMG from this project's release page. Then approve the app in **System Settings → Privacy & Security → Open Anyway**. [Apple's instructions for approving one app](https://support.apple.com/en-us/102445)
+
 1. Open the newest GitHub release and download the file ending in `-arm64.dmg`. [GitHub releases](https://github.com/kmihalj/certilia-safari/releases)
 2. Open the `.dmg` and drag **Certilia for Safari** into **Applications**. If a test copy of the same app is already there, quit it and choose **Replace** when copying.
-3. Open **Certilia for Safari** from **Applications**. This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks first launch and you have verified where the file came from, use **System Settings → Privacy & Security → Open Anyway** to approve this individual app. [Apple's instructions for approving one app](https://support.apple.com/en-us/102445)
-4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can quit it. Activate the card again after replacing the card or renewing its certificate.
+3. Open **Certilia for Safari** from **Applications**. The app checks whether it can load AKD Certilia Middleware. You can leave the Certilia Client window closed.
+4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can close the window. Activate the card again after replacing the card or renewing its certificate.
 
 ## App language
 
@@ -39,7 +41,7 @@ Click **Remove Card** in the app, quit it and move it to Trash. This removes the
 
 ## Build from source
 
-Use an Apple Silicon Mac with macOS 26 or later, Xcode or the Command Line Tools, and Homebrew.
+Use an Apple Silicon Mac with macOS 26 or later, Xcode, and Homebrew.
 
 ```bash
 brew install p11-kit pkgconf
