@@ -4,6 +4,10 @@
 
 Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Certilia Middleware upravlja karticom, a CryptoTokenKit izlaže identitet Safariju. Privatni ključ ostaje na kartici.
 
+## Zadnje izdanje
+
+[Certilia for Safari 0.1.3](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.3) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.3/Certilia-for-Safari-0.1.3-arm64.dmg)
+
 ## Što je potrebno
 
 - Mac s Apple Silicon čipom i macOS-om 26 ili novijim. Izdanje je provjereno na macOS-u 27.2.1 s Certilia Middlewareom 3.9.14.
@@ -14,7 +18,7 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 
 **Prvo pokretanje.** Izdanje ima ad hoc potpis, bez Apple Developer ID potpisa i ovjere (notarizacije). Ako macOS blokira prvo otvaranje, provjeri da je DMG preuzet sa službene stranice izdanja ovog projekta. Zatim u **Postavke sustava → Privatnost i sigurnost** odobri aplikaciju preko **Otvori svejedno / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/hr-hr/102445)
 
-1. Otvori najnovije GitHub izdanje i preuzmi datoteku koja završava na `-arm64.dmg`. [GitHub izdanja](https://github.com/kmihalj/certilia-safari/releases)
+1. Preuzmi DMG iz odjeljka [Zadnje izdanje](#zadnje-izdanje).
 2. Ako nadograđuješ postojeću kopiju, najprije odaberi **Zatvori Certilia for Safari** u izborniku aplikacije ili u izborniku ikone kartice. Zatim otvori `.dmg`, povuci **Certilia for Safari** u **Applications** i potvrdi zamjenu.
 3. Otvori **Certilia for Safari** iz mape **Applications**. Aplikacija provjerava može li učitati AKD Certilia Middleware. Prozor Certilia Clienta može ostati zatvoren.
 4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti prozor. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.

@@ -4,8 +4,12 @@
 
 Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Privatni ključ ostaje na kartici.
 
+## Zadnje izdanje
+
+[Certilia for Safari 0.1.3](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.3) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.3/Certilia-for-Safari-0.1.3-arm64.dmg)
+
 - [Upute za instalaciju i korištenje](README.hr.md)
-- [Preuzmi izdanje za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases)
+- [Sva izdanja](https://github.com/kmihalj/certilia-safari/releases)
 - [Upute za doprinos projektu](CONTRIBUTING_hr.md)
 
 ## Izgradnja iz izvornog koda
