@@ -15,9 +15,15 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 **Prvo pokretanje.** Izdanje ima ad hoc potpis, bez Apple Developer ID potpisa i ovjere (notarizacije). Ako macOS blokira prvo otvaranje, provjeri da je DMG preuzet sa službene stranice izdanja ovog projekta. Zatim u **Postavke sustava → Privatnost i sigurnost** odobri aplikaciju preko **Otvori svejedno / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/hr-hr/102445)
 
 1. Otvori najnovije GitHub izdanje i preuzmi datoteku koja završava na `-arm64.dmg`. [GitHub izdanja](https://github.com/kmihalj/certilia-safari/releases)
-2. Otvori `.dmg` i povuci **Certilia for Safari** u **Applications**. Ako tamo već postoji probna kopija iste aplikacije, zatvori je i zamijeni pri kopiranju.
+2. Ako nadograđuješ postojeću kopiju, najprije odaberi **Zatvori Certilia for Safari** u izborniku aplikacije ili u izborniku ikone kartice. Zatim otvori `.dmg`, povuci **Certilia for Safari** u **Applications** i potvrdi zamjenu.
 3. Otvori **Certilia for Safari** iz mape **Applications**. Aplikacija provjerava može li učitati AKD Certilia Middleware. Prozor Certilia Clienta može ostati zatvoren.
 4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti prozor. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
+
+## Traka izbornika
+
+Dok je aplikacija pokrenuta, ikona kartice u macOS traci izbornika nudi **Otvori prozor**, **Aktiviraj karticu**, **Ukloni karticu**, **O programu** i **Zatvori Certilia for Safari**. Ako samo zatvoriš prozor, aplikacija ostaje dostupna preko ikone. Odabirom **Zatvori Certilia for Safari** izlaziš iz aplikacije uz zadržavanje podešene kartice.
+
+Ako Finder pri nadogradnji kaže da je stara aplikacija još u uporabi, dovrši prijavu koja je u tijeku i izađi iz aplikacije s **⌘Q**. Ako Finder i dalje prijavljuje zauzetost, u **Monitoru aktivnosti** zaustavi proces `CertiliaCTK`, pa ponovno potvrdi zamjenu iz DMG-a.
 
 ## Jezik aplikacije
 

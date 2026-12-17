@@ -1,6 +1,12 @@
 #import <AppKit/AppKit.h>
 #import <CryptoTokenKit/CryptoTokenKit.h>
 #import <Security/Security.h>
+#import <libproc.h>
+#import <limits.h>
+#import <signal.h>
+#import <stdlib.h>
+#import <string.h>
+#import <unistd.h>
 #import "AboutWindow.h"
 #import "CertiliaCard.h"
 
@@ -8,6 +14,42 @@ static NSString *const TokenClassID = @"io.github.kmihalj.certilia-safari.token"
 static NSString *const TokenInstanceID = @"certilia-gen2-iden";
 static NSString *const SignatureKeyID = @"certilia-gen2-identification-key";
 static NSString *const PINConstraint = @"certilia-identification-pin";
+
+static void StopTokenExtension(void) {
+    NSURL *bundleURL = [[NSBundle mainBundle].builtInPlugInsURL
+        URLByAppendingPathComponent:@"CertiliaCTK.appex" isDirectory:YES];
+    if (!bundleURL) {
+        return;
+    }
+    NSURL *executable = [NSBundle bundleWithURL:bundleURL].executableURL;
+    char expectedPath[PATH_MAX];
+    if (!executable || !realpath(executable.fileSystemRepresentation, expectedPath)) {
+        return;
+    }
+
+    uid_t user = getuid();
+    int capacity = proc_listpids(PROC_UID_ONLY, user, NULL, 0);
+    if (capacity <= 0) {
+        return;
+    }
+    NSMutableData *buffer = [NSMutableData dataWithLength:(NSUInteger)capacity];
+    int size = proc_listpids(PROC_UID_ONLY, user, buffer.mutableBytes, capacity);
+    if (size <= 0) {
+        return;
+    }
+
+    // macOS may keep the extension alive independently of the app window.
+    const pid_t *processes = buffer.bytes;
+    for (size_t index = 0; index < (size_t)size / sizeof(*processes); index++) {
+        pid_t pid = processes[index];
+        char path[PROC_PIDPATHINFO_MAXSIZE];
+        char resolvedPath[PATH_MAX];
+        if (pid > 0 && proc_pidpath(pid, path, sizeof(path)) > 0 &&
+            realpath(path, resolvedPath) && strcmp(resolvedPath, expectedPath) == 0) {
+            kill(pid, SIGTERM);
+        }
+    }
+}
 
 static NSArray<TKTokenKeychainItem *> *KeychainItems(CertiliaCard *card) {
     SecCertificateRef certificate = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)card.certificate);
@@ -76,14 +118,47 @@ static NSString *Configure(BOOL enable) {
 @property (nonatomic, strong) NSButton *activateButton;
 @property (nonatomic, strong) NSButton *removeButton;
 @property (nonatomic, strong) NSButton *downloadButton;
+@property (nonatomic, strong) NSStatusItem *statusItem;
+@property (nonatomic, strong) NSMenuItem *menuActivate;
+@property (nonatomic, strong) NSMenuItem *menuRemove;
 @property (nonatomic) BOOL working;
+@property (nonatomic) BOOL quitAfterWork;
 - (void)activateCard:(id)sender;
 - (void)removeCard:(id)sender;
+- (void)showMainWindow:(id)sender;
 - (void)showAbout:(id)sender;
 - (void)openMiddlewareDownload:(id)sender;
 @end
 
 @implementation Setup
+- (void)createStatusMenu {
+    self.statusItem = [NSStatusBar.systemStatusBar statusItemWithLength:NSSquareStatusItemLength];
+    NSStatusBarButton *button = self.statusItem.button;
+    button.image = [NSImage imageWithSystemSymbolName:@"creditcard" accessibilityDescription:@"Certilia for Safari"];
+    if (!button.image) {
+        button.title = @"C";
+    }
+    button.toolTip = @"Certilia for Safari";
+    [button setAccessibilityLabel:@"Certilia for Safari"];
+
+    NSMenu *menu = [[NSMenu alloc] initWithTitle:@"Certilia for Safari"];
+    menu.autoenablesItems = NO;
+    [menu addItemWithTitle:NSLocalizedString(@"app.open-window", nil)
+                    action:@selector(showMainWindow:) keyEquivalent:@""].target = self;
+    self.menuActivate = [menu addItemWithTitle:NSLocalizedString(@"button.activate", nil)
+                                         action:@selector(activateCard:) keyEquivalent:@""];
+    self.menuActivate.target = self;
+    self.menuRemove = [menu addItemWithTitle:NSLocalizedString(@"button.remove", nil)
+                                       action:@selector(removeCard:) keyEquivalent:@""];
+    self.menuRemove.target = self;
+    [menu addItem:NSMenuItem.separatorItem];
+    [menu addItemWithTitle:NSLocalizedString(@"app.about", nil)
+                    action:@selector(showAbout:) keyEquivalent:@""].target = self;
+    [menu addItemWithTitle:NSLocalizedString(@"app.quit", nil)
+                    action:@selector(terminate:) keyEquivalent:@""].target = NSApp;
+    self.statusItem.menu = menu;
+}
+
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
     NSMenu *main = [NSMenu new];
     NSMenuItem *appItem = [NSMenuItem new];
@@ -91,6 +166,8 @@ static NSString *Configure(BOOL enable) {
     NSMenuItem *aboutItem = [appItem.submenu addItemWithTitle:NSLocalizedString(@"app.about", nil)
                                                        action:@selector(showAbout:) keyEquivalent:@""];
     aboutItem.target = self;
+    [appItem.submenu addItemWithTitle:NSLocalizedString(@"app.open-window", nil)
+                               action:@selector(showMainWindow:) keyEquivalent:@""].target = self;
     [appItem.submenu addItem:NSMenuItem.separatorItem];
     [appItem.submenu addItemWithTitle:NSLocalizedString(@"app.quit", nil)
                              action:@selector(terminate:) keyEquivalent:@"q"];
@@ -101,6 +178,7 @@ static NSString *Configure(BOOL enable) {
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable
         backing:NSBackingStoreBuffered defer:NO];
     self.window.title = @"Certilia for Safari";
+    self.window.releasedWhenClosed = NO;
 
     self.status = [NSTextField wrappingLabelWithString:@""];
     self.middlewareStatus = [NSTextField wrappingLabelWithString:@""];
@@ -131,19 +209,27 @@ static NSString *Configure(BOOL enable) {
         [self.middlewareStatus.widthAnchor constraintEqualToAnchor:panel.widthAnchor],
     ]];
 
+    [self createStatusMenu];
     [self refresh:nil];
     [self.window center];
-    [self.window makeKeyAndOrderFront:nil];
-    [NSApp activateIgnoringOtherApps:YES];
+    [self showMainWindow:nil];
     [self checkMiddleware];
 }
 
-- (void)refresh:(NSString *)error {
+- (BOOL)endWork {
     self.working = NO;
     TKTokenDriverConfiguration *driver = Driver();
     BOOL active = driver.tokenConfigurations[TokenInstanceID].keychainItems.count > 0;
     self.activateButton.enabled = YES;
     self.removeButton.enabled = active;
+    self.menuActivate.enabled = YES;
+    self.menuActivate.state = active ? NSControlStateValueOn : NSControlStateValueOff;
+    self.menuRemove.enabled = active;
+    return active;
+}
+
+- (void)refresh:(NSString *)error {
+    BOOL active = [self endWork];
     self.status.stringValue = error ?: (active ? NSLocalizedString(@"status.active", nil)
                                                : NSLocalizedString(@"status.inactive", nil));
 }
@@ -152,6 +238,15 @@ static NSString *Configure(BOOL enable) {
     self.working = YES;
     self.activateButton.enabled = NO;
     self.removeButton.enabled = NO;
+    self.menuActivate.enabled = NO;
+    self.menuRemove.enabled = NO;
+}
+
+- (void)finishPendingQuit {
+    if (self.quitAfterWork) {
+        self.quitAfterWork = NO;
+        [NSApp replyToApplicationShouldTerminate:YES];
+    }
 }
 
 - (void)showMiddlewareError:(NSError *)error {
@@ -170,12 +265,16 @@ static NSString *Configure(BOOL enable) {
         [CertiliaCard checkMiddlewareWithError:&error];
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showMiddlewareError:error];
-            [self refresh:nil];
+            [self endWork];
+            [self finishPendingQuit];
         });
     });
 }
 
 - (void)changeActivation:(BOOL)enable {
+    if (self.working) {
+        return;
+    }
     [self beginWork];
     self.status.stringValue = NSLocalizedString(@"status.working", nil);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -187,6 +286,10 @@ static NSString *Configure(BOOL enable) {
                 [self showMiddlewareError:middlewareError];
             }
             [self refresh:error];
+            if (error && !self.quitAfterWork && !self.window.isVisible) {
+                [self showMainWindow:nil];
+            }
+            [self finishPendingQuit];
         });
     });
 }
@@ -194,12 +297,34 @@ static NSString *Configure(BOOL enable) {
 - (void)activateCard:(id)sender { [self changeActivation:YES]; }
 - (void)removeCard:(id)sender { [self changeActivation:NO]; }
 - (void)applicationDidBecomeActive:(NSNotification *)notification { [self checkMiddleware]; }
-- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)sender { return YES; }
+- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)sender { return NO; }
+
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender {
+    self.quitAfterWork = self.working;
+    return self.quitAfterWork ? NSTerminateLater : NSTerminateNow;
+}
+
+- (void)applicationWillTerminate:(NSNotification *)notification {
+    StopTokenExtension();
+}
+
+- (void)showMainWindow:(id)sender {
+    [NSApp activateIgnoringOtherApps:YES];
+    [self.window makeKeyAndOrderFront:sender];
+}
+
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)hasVisibleWindows {
+    if (!hasVisibleWindows) {
+        [self showMainWindow:nil];
+    }
+    return hasVisibleWindows;
+}
 
 - (void)showAbout:(id)sender {
     if (!self.about) {
         self.about = [AboutWindow new];
     }
+    [NSApp activateIgnoringOtherApps:YES];
     [self.about showWindow:sender];
 }
 

@@ -1,11 +1,12 @@
 "app.quit" = "Quit Certilia for Safari";
 "app.about" = "About";
+"app.open-window" = "Open Window";
 "key.label" = "Certilia Gen2 identification key";
 "button.activate" = "Activate Card";
 "button.remove" = "Remove Card";
 "button.middleware-download" = "Download Certilia Middleware";
 "status.inactive" = "Insert your Certilia Gen2 card and click Activate Card.";
-"status.active" = "The card is configured for Safari. You can close this window now. Keep the card inserted while signing in.";
+"status.active" = "The card is configured for Safari. You can close the window and reopen it from the card icon in the menu bar. Keep the card inserted while signing in.";
 "status.working" = "Updating card configuration…";
 "middleware.checking" = "Checking Certilia Middleware…";
 "middleware.available" = "AKD Certilia Middleware is ready.";

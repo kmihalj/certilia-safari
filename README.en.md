@@ -15,9 +15,15 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 **First launch.** This preview is ad hoc signed, without an Apple Developer ID signature or notarization. If macOS blocks first launch, verify that you downloaded the DMG from this project's release page. Then approve the app in **System Settings → Privacy & Security → Open Anyway**. [Apple's instructions for approving one app](https://support.apple.com/en-us/102445)
 
 1. Open the newest GitHub release and download the file ending in `-arm64.dmg`. [GitHub releases](https://github.com/kmihalj/certilia-safari/releases)
-2. Open the `.dmg` and drag **Certilia for Safari** into **Applications**. If a test copy of the same app is already there, quit it and choose **Replace** when copying.
+2. If you are updating an installed copy, first choose **Quit Certilia for Safari** from the app menu or the card icon's menu. Then open the `.dmg`, drag **Certilia for Safari** into **Applications**, and choose **Replace**.
 3. Open **Certilia for Safari** from **Applications**. The app checks whether it can load AKD Certilia Middleware. You can leave the Certilia Client window closed.
 4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can close the window. Activate the card again after replacing the card or renewing its certificate.
+
+## Menu bar
+
+While the app is running, the card icon in the macOS menu bar offers **Open Window**, **Activate Card**, **Remove Card**, **About**, and **Quit Certilia for Safari**. Closing the window leaves the app available from the icon. Choosing **Quit Certilia for Safari** exits the app and preserves your card configuration.
+
+If Finder reports that an older copy is in use, finish any sign-in currently underway and quit the app with **⌘Q**. If Finder still reports that the copy is in use, stop the `CertiliaCTK` process in **Activity Monitor**, then retry replacing the app from the DMG.
 
 ## App language
 

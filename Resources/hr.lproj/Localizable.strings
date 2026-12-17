@@ -1,11 +1,12 @@
 "app.quit" = "Zatvori Certilia for Safari";
 "app.about" = "O programu";
+"app.open-window" = "Otvori prozor";
 "key.label" = "Certilia Gen2 identifikacijski ključ";
 "button.activate" = "Aktiviraj karticu";
 "button.remove" = "Ukloni karticu";
 "button.middleware-download" = "Preuzmi Certilia Middleware";
 "status.inactive" = "Umetni Certilia Gen2 karticu i klikni Aktiviraj karticu.";
-"status.active" = "Kartica je podešena za Safari. Sada možeš zatvoriti ovaj prozor. Ostavi karticu u čitaču tijekom prijave.";
+"status.active" = "Kartica je podešena za Safari. Prozor možeš zatvoriti i ponovno otvoriti putem ikone kartice u traci izbornika. Ostavi karticu u čitaču tijekom prijave.";
 "status.working" = "Ažuriram postavke kartice…";
 "middleware.checking" = "Provjeravam Certilia Middleware…";
 "middleware.available" = "AKD Certilia Middleware je spreman.";
