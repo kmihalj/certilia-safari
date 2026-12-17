@@ -6,7 +6,7 @@
 "button.remove" = "Ukloni karticu";
 "button.middleware-download" = "Preuzmi Certilia Middleware";
 "status.inactive" = "Umetni Certilia Gen2 karticu i klikni Aktiviraj karticu.";
-"status.active" = "Kartica je podešena za Safari. Prozor možeš zatvoriti i ponovno otvoriti putem ikone kartice u traci izbornika. Ostavi karticu u čitaču tijekom prijave.";
+"status.active" = "Kartica je spremna za prijavu u Safariju, Chromeu i Edgeu. Prozor možeš zatvoriti i ponovno otvoriti putem ikone kartice u traci izbornika. Ostavi karticu u čitaču tijekom prijave.";
 "status.working" = "Ažuriram postavke kartice…";
 "middleware.checking" = "Provjeravam Certilia Middleware…";
 "middleware.available" = "AKD Certilia Middleware je spreman.";
@@ -40,7 +40,7 @@
 "card.operation" = "Operacija kartice nije podržana.";
 "card.signature-algorithm" = "Podržani su potpisi ECDSA P-384 sa SHA-384.";
 "about.version" = "Verzija %@";
-"about.description" = "Prijava u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Aplikacija koristi CryptoTokenKit i službeni AKD Certilia Middleware.";
+"about.description" = "Prijava identifikacijskim certifikatom s Certilia Gen2 kartice u Safariju, Chromeu i Edgeu. Aplikacija koristi CryptoTokenKit i službeni AKD Certilia Middleware.";
 "about.licence" = "Licenca";
 "about.credits" = "Zasluge";
 "about.credits-text" = "Razvoj i održavanje — Krešimir Mihalj\n\nCertilia Middleware — AKD\nCryptoTokenKit — Apple\nPKCS#11 zaglavlje — p11-kit";

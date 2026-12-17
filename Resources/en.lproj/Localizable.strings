@@ -6,7 +6,7 @@
 "button.remove" = "Remove Card";
 "button.middleware-download" = "Download Certilia Middleware";
 "status.inactive" = "Insert your Certilia Gen2 card and click Activate Card.";
-"status.active" = "The card is configured for Safari. You can close the window and reopen it from the card icon in the menu bar. Keep the card inserted while signing in.";
+"status.active" = "The card is ready for sign-in in Safari, Chrome, and Edge. You can close the window and reopen it from the card icon in the menu bar. Keep the card inserted while signing in.";
 "status.working" = "Updating card configuration…";
 "middleware.checking" = "Checking Certilia Middleware…";
 "middleware.available" = "AKD Certilia Middleware is ready.";
@@ -40,7 +40,7 @@
 "card.operation" = "This card operation is unsupported.";
 "card.signature-algorithm" = "This app supports ECDSA P-384 signatures with SHA-384.";
 "about.version" = "Version %@";
-"about.description" = "Sign in to websites in Safari with the identification certificate on a Certilia Gen2 card. This app uses CryptoTokenKit and the official AKD Certilia Middleware.";
+"about.description" = "Sign in to websites in Safari, Chrome, and Edge with the identification certificate on a Certilia Gen2 card. This app uses CryptoTokenKit and the official AKD Certilia Middleware.";
 "about.licence" = "Licence";
 "about.credits" = "Credits";
 "about.credits-text" = "Development and maintenance — Krešimir Mihalj\n\nCertilia Middleware — AKD\nCryptoTokenKit — Apple\nPKCS#11 header — p11-kit";

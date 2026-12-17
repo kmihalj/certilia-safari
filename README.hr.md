@@ -6,7 +6,7 @@ Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certil
 
 ## Zadnje izdanje
 
-[Certilia for Safari 0.1.3](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.3) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.3/Certilia-for-Safari-0.1.3-arm64.dmg)
+[Certilia for Safari 0.1.4](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.4) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.4/Certilia-for-Safari-0.1.4-arm64.dmg)
 
 ## Što je potrebno
 
