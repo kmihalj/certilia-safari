@@ -13,7 +13,7 @@ Dobrodošle su prijave grešaka, ispravci dokumentacije, prijevodi i usmjerene i
 
 1. Napravi vlastitu kopiju repozitorija, otvori granu iz `main` i zadrži izmjenu usmjerenom na jedan problem.
 2. Ažuriraj hrvatske i engleske upute ili tekstove sučelja na koje izmjena utječe.
-3. Izgradi aplikaciju. Ako mijenjaš instalaciju ili pakiranje, izgradi i DMG. [Upute za izgradnju](README.md#build-from-source)
+3. Izgradi aplikaciju. Ako mijenjaš instalaciju ili pakiranje, izgradi i DMG. [Upute za izgradnju](README.md#izgradnja-iz-izvornog-koda)
 
    ```bash
    ./build.sh

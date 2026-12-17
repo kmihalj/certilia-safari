@@ -1,5 +1,7 @@
 # Certilia for Safari
 
+[Croatian version - Hrvatska verzija](README.hr.md)
+
 Use the identification certificate on a Certilia Gen2 card to sign in to websites in Safari. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available to Safari. The private key stays on the card.
 
 ## Requirements
@@ -10,10 +12,14 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 
 ## Installation
 
-1. Open the GitHub release and download `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub release](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
+1. Open the newest GitHub release and download the file ending in `-arm64.dmg`. [GitHub releases](https://github.com/kmihalj/certilia-safari/releases)
 2. Open the `.dmg` and drag **Certilia for Safari** into **Applications**. If a test copy of the same app is already there, quit it and choose **Replace** when copying.
 3. Open **Certilia for Safari** from **Applications**. This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks first launch and you have verified where the file came from, use **System Settings → Privacy & Security → Open Anyway** to approve this individual app. [Apple's instructions for approving one app](https://support.apple.com/en-us/102445)
 4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can quit it. Activate the card again after replacing the card or renewing its certificate.
+
+## App language
+
+The app follows the Croatian or English language preference in macOS. To set the language for this app alone, add **Certilia for Safari** under **System Settings → General → Language & Region → Applications**, choose a language, and reopen the app. [Apple's instructions for choosing an app language](https://support.apple.com/guide/mac-help/change-the-system-language-mh26684/mac)
 
 ## Signing in
 
@@ -30,3 +36,20 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 ## Uninstalling
 
 Click **Remove Card** in the app, quit it and move it to Trash. This removes the extension's configuration for your macOS user account. You can continue to use Certilia Middleware.
+
+## Build from source
+
+Use an Apple Silicon Mac with macOS 26 or later, Xcode or the Command Line Tools, and Homebrew.
+
+```bash
+brew install p11-kit pkgconf
+./build.sh
+```
+
+The build prints the path to the locally signed app. Move it to Applications and open it there. To build the disk image and its SHA-256 checksum, run `./package.sh ./dist`.
+
+## Contributing and licence
+
+Read the [contribution guide](CONTRIBUTING.md) or support the project through [GitHub Sponsors](https://github.com/sponsors/kmihalj).
+
+Copyright © 2026 Krešimir Mihalj. Licensed under the [EUPL 1.2](LICENSE). AKD distributes Certilia Middleware under its own terms.

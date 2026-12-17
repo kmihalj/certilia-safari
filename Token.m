@@ -43,7 +43,7 @@ static BOOL IsDERECDSA(TKTokenKeyAlgorithm *algorithm) {
     NSString *pin = self.password;
     self.password = nil;
     if (!session || pin.length == 0) {
-        return SetTokenError(error, TKErrorCodeCanceledByUser, @"Unos identifikacijskog PIN-a je otkazan.");
+        return SetTokenError(error, TKErrorCodeCanceledByUser, NSLocalizedString(@"card.pin-cancelled", nil));
     }
     return [session authenticatePIN:pin error:error];
 }
@@ -81,7 +81,7 @@ static BOOL IsDERECDSA(TKTokenKeyAlgorithm *algorithm) {
                            constraint:(TKTokenOperationConstraint)constraint
                                 error:(NSError **)error {
     if (operation != TKTokenOperationSignData || ![PINConstraint isEqual:constraint]) {
-        SetTokenError(error, TKErrorCodeNotImplemented, @"Operacija kartice nije podržana.");
+        SetTokenError(error, TKErrorCodeNotImplemented, NSLocalizedString(@"card.operation", nil));
         return nil;
     }
 
@@ -102,12 +102,12 @@ static BOOL IsDERECDSA(TKTokenKeyAlgorithm *algorithm) {
                    error:(NSError **)error {
     if (![self tokenSession:session supportsOperation:TKTokenOperationSignData
                    usingKey:keyObjectID algorithm:algorithm] || digest.length != 48) {
-        SetTokenError(error, TKErrorCodeNotImplemented, @"Prototip podržava ECDSA P-384 sa SHA-384.");
+        SetTokenError(error, TKErrorCodeNotImplemented, NSLocalizedString(@"card.signature-algorithm", nil));
         return nil;
     }
     NSNumber *authentication = self.authentication;
     if (!authentication) {
-        SetTokenError(error, TKErrorCodeAuthenticationNeeded, @"Kartica traži identifikacijski PIN.");
+        SetTokenError(error, TKErrorCodeAuthenticationNeeded, NSLocalizedString(@"card.pin-required", nil));
         return nil;
     }
 
@@ -150,7 +150,7 @@ static BOOL IsDERECDSA(TKTokenKeyAlgorithm *algorithm) {
     }
     CertiliaCard *card = [CertiliaCard readIdentificationCard:error];
     if (!card || ![card.certificate isEqualToData:certificate.data]) {
-        SetTokenError(error, TKErrorCodeTokenNotFound, @"Umetnuta kartica ne odgovara Certilia konfiguraciji.");
+        SetTokenError(error, TKErrorCodeTokenNotFound, NSLocalizedString(@"card.mismatch", nil));
         return nil;
     }
     CertiliaToken *token = [[CertiliaToken alloc] initWithTokenDriver:driver instanceID:configuration.instanceID];

@@ -1,5 +1,7 @@
 # Certilia for Safari
 
+[English version](README.en.md)
+
 Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Certilia Middleware upravlja karticom, a CryptoTokenKit izlaže identitet Safariju. Privatni ključ ostaje na kartici.
 
 ## Što je potrebno
@@ -10,10 +12,14 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 
 ## Instalacija
 
-1. Otvori GitHub izdanje i preuzmi `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub izdanje](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
+1. Otvori najnovije GitHub izdanje i preuzmi datoteku koja završava na `-arm64.dmg`. [GitHub izdanja](https://github.com/kmihalj/certilia-safari/releases)
 2. Otvori `.dmg` i povuci **Certilia for Safari** u **Applications**. Ako tamo već postoji probna kopija iste aplikacije, zatvori je i zamijeni pri kopiranju.
-3. Otvori **Certilia for Safari** iz mape **Applications**. Ovo je razvojno izdanje s lokalnim potpisom bez Appleove notarizacije. Ako macOS blokira prvo otvaranje, a provjerio si podrijetlo preuzete datoteke, u **Postavke sustava → Privatnost i sigurnost** odobri samo tu aplikaciju preko **Svejedno otvori / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/en-us/102445)
+3. Otvori **Certilia for Safari** iz mape **Applications**. Ovo je razvojno izdanje s lokalnim potpisom bez Appleove notarizacije. Ako macOS blokira prvo otvaranje, a provjerio si podrijetlo preuzete datoteke, u **Postavke sustava → Privatnost i sigurnost** odobri samo tu aplikaciju preko **Svejedno otvori / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/hr-hr/102445)
 4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti aplikaciju. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.
+
+## Jezik aplikacije
+
+Aplikacija se prikazuje na hrvatskom ili engleskom prema jezičnim postavkama macOS-a. Za promjenu jezika samo ove aplikacije dodaj **Certilia for Safari** u **Postavke sustava → Općenito → Jezik i regija → Aplikacije**, odaberi jezik i ponovno je otvori. [Appleove upute za izbor jezika](https://support.apple.com/hr-hr/guide/mac-help/change-the-system-language-mh26684/mac)
 
 ## Prijava
 
@@ -25,7 +31,7 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 ## Ako Safari ne ponudi certifikat
 
 - U Certilia Clientu provjeri vidi li se kartica. Ostavi umetnutu jednu podržanu karticu pa ponovno klikni **Aktiviraj karticu**.
-- Pokušaj iz novog privatnog prozora Safarija. Ako aplikacija javlja da macOS nije učitao dodatak, provjeri kategoriju **Čitači pametnih kartica / Smart Card Readers** u **Postavke sustava → Općenito → Stavke prijave i proširenja**. [Appleove upute za proširenja](https://support.apple.com/en-euro/guide/mac-help/mtusr003/27/mac/27)
+- Pokušaj iz novog privatnog prozora Safarija. Ako aplikacija javlja da macOS nije učitao dodatak, provjeri kategoriju **Čitači pametnih kartica / Smart Card Readers** u **Postavke sustava → Općenito → Stavke prijave i proširenja**. [Appleove upute za proširenja](https://support.apple.com/hr-hr/guide/mac-help/mtusr003/mac)
 
 ## Uklanjanje
 

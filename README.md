@@ -1,24 +1,26 @@
 # Certilia for Safari
 
-This independent macOS utility lets Safari use the identification certificate on a Certilia Gen2 card. It uses CryptoTokenKit and the locally installed Certilia Middleware. The private key stays on the card.
+[English version](README.en.md)
+
+Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certilia Gen2 kartice. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Privatni ključ ostaje na kartici.
 
 - [Upute za instalaciju i korištenje](README.hr.md)
-- [Installation and use](README.en.md)
-- [GitHub releases](https://github.com/kmihalj/certilia-safari/releases)
+- [Preuzmi izdanje za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases)
+- [Upute za doprinos projektu](CONTRIBUTING_hr.md)
 
-## Build from source
+## Izgradnja iz izvornog koda
 
-Use an Apple Silicon Mac with macOS 26 or later, Xcode or the Command Line Tools, and Homebrew.
+Potreban je Apple Silicon Mac s macOS-om 26 ili novijim, Xcode ili Command Line Tools te Homebrew.
 
 ```bash
 brew install p11-kit pkgconf
 ./build.sh
 ```
 
-The build prints the path to the locally signed app. Move it to Applications and open it there. To build the disk image and its SHA-256 checksum, run `./package.sh ./dist`. Certilia Middleware is required at runtime and is available separately. [Official Certilia downloads](https://www.certilia.com/preuzimanja)
+Skripta ispisuje put do lokalno potpisane aplikacije. Premjesti je u mapu Aplikacije i otvori je odande. Za izradu DMG-a i njegove SHA-256 kontrolne sume pokreni `./package.sh ./dist`. [Službena preuzimanja Certilia Middlewarea](https://www.certilia.com/preuzimanja)
 
-## Contributing and licence
+## Podrška i licencija
 
-Read the [contribution guide](CONTRIBUTING.md) or [upute za doprinos](CONTRIBUTING_hr.md). Support the project through [GitHub Sponsors](https://github.com/sponsors/kmihalj).
+Projekt možeš podržati putem [GitHub Sponsorsa](https://github.com/sponsors/kmihalj).
 
-Copyright © 2026 Krešimir Mihalj. Licensed under the [EUPL 1.2](LICENSE). The separately installed Certilia Middleware is provided by AKD under its own terms.
+Autorsko pravo © 2026 Krešimir Mihalj. Aplikacija je dostupna pod [licencijom EUPL 1.2](LICENSE). Certilia Middleware distribuira AKD pod vlastitim uvjetima.

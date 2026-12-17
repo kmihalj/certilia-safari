@@ -13,7 +13,7 @@ Bug reports, documentation fixes, translations, and focused code changes are wel
 
 1. Fork the repository, branch from `main`, and keep the change focused.
 2. Update the English and Croatian guides or interface strings affected by the change.
-3. Build the app. If you changed the installer or packaging, build the DMG as well. [Build instructions](README.md#build-from-source)
+3. Build the app. If you changed the installer or packaging, build the DMG as well. [Build instructions](README.en.md#build-from-source)
 
    ```bash
    ./build.sh

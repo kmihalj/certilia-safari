@@ -74,12 +74,12 @@ static BOOL LoadModule(NSError **error) {
     }
     if (!IsAuthenticMiddleware()) {
         SetFailure(error, TKErrorCodeCommunicationError,
-                   @"The locally installed Certilia Middleware library is missing or its AKD signature is invalid.");
+                   NSLocalizedString(@"card.middleware-signature", nil));
         return NO;
     }
     void *handle = dlopen(MiddlewarePath, RTLD_LOCAL | RTLD_NOW);
     if (!handle) {
-        SetFailure(error, TKErrorCodeCommunicationError, @"Certilia Middleware nije dostupan dodatku.");
+        SetFailure(error, TKErrorCodeCommunicationError, NSLocalizedString(@"card.middleware-unavailable", nil));
         return NO;
     }
 
@@ -91,7 +91,7 @@ static BOOL LoadModule(NSError **error) {
         status = functions->C_Initialize(&args);
     }
     if (!functions || (status != CKR_OK && status != CKR_CRYPTOKI_ALREADY_INITIALIZED)) {
-        ModuleFailure(error, @"Ne mogu pokrenuti Certilia Middleware", status);
+        ModuleFailure(error, NSLocalizedString(@"card.middleware-start", nil), status);
         dlclose(handle);
         return NO;
     }
@@ -103,19 +103,19 @@ static BOOL FindIdentificationSlot(CK_SLOT_ID *slot, NSError **error) {
     CK_ULONG count = 0;
     CK_RV status = Module->C_GetSlotList(CK_TRUE, NULL, &count);
     if (status != CKR_OK) {
-        ModuleFailure(error, @"Ne mogu očitati kartice", status);
+        ModuleFailure(error, NSLocalizedString(@"card.list", nil), status);
         return NO;
     }
 
     CK_SLOT_ID slots[32];
     if (count > sizeof(slots) / sizeof(*slots)) {
-        SetFailure(error, TKErrorCodeBadParameter, @"Previše dostupnih PKCS#11 uređaja za lokalni prototip.");
+        SetFailure(error, TKErrorCodeBadParameter, NSLocalizedString(@"card.slot-limit", nil));
         return NO;
     }
     if (count > 0) {
         status = Module->C_GetSlotList(CK_TRUE, slots, &count);
         if (status != CKR_OK) {
-            ModuleFailure(error, @"Ne mogu očitati kartice", status);
+            ModuleFailure(error, NSLocalizedString(@"card.list", nil), status);
             return NO;
         }
     }
@@ -136,7 +136,7 @@ static BOOL FindIdentificationSlot(CK_SLOT_ID *slot, NSError **error) {
         }
     }
     if (matches != 1) {
-        SetFailure(error, TKErrorCodeTokenNotFound, @"Potreban je točno jedan Certilia Gen2 identifikacijski token.");
+        SetFailure(error, TKErrorCodeTokenNotFound, NSLocalizedString(@"error.card", nil));
     }
     return matches == 1;
 }
@@ -144,7 +144,7 @@ static BOOL FindIdentificationSlot(CK_SLOT_ID *slot, NSError **error) {
 static BOOL OpenSession(CK_SLOT_ID slot, CK_SESSION_HANDLE *session, NSError **error) {
     CK_RV status = Module->C_OpenSession(slot, CKF_SERIAL_SESSION, NULL, NULL, session);
     if (status != CKR_OK) {
-        ModuleFailure(error, @"Ne mogu otvoriti sesiju kartice", status);
+        ModuleFailure(error, NSLocalizedString(@"card.open-session", nil), status);
     }
     return status == CKR_OK;
 }
@@ -153,7 +153,7 @@ static BOOL FindOne(CK_SESSION_HANDLE session, CK_ATTRIBUTE *attributes, CK_ULON
                     CK_OBJECT_HANDLE *object, NSError **error) {
     CK_RV status = Module->C_FindObjectsInit(session, attributes, length);
     if (status != CKR_OK) {
-        ModuleFailure(error, @"Ne mogu započeti pretragu kartice", status);
+        ModuleFailure(error, NSLocalizedString(@"card.search-start", nil), status);
         return NO;
     }
 
@@ -162,11 +162,11 @@ static BOOL FindOne(CK_SESSION_HANDLE session, CK_ATTRIBUTE *attributes, CK_ULON
     status = Module->C_FindObjects(session, candidates, 2, &count);
     CK_RV endStatus = Module->C_FindObjectsFinal(session);
     if (status != CKR_OK || endStatus != CKR_OK) {
-        ModuleFailure(error, @"Pretraga kartice nije uspjela", status != CKR_OK ? status : endStatus);
+        ModuleFailure(error, NSLocalizedString(@"card.search", nil), status != CKR_OK ? status : endStatus);
         return NO;
     }
     if (count != 1) {
-        SetFailure(error, TKErrorCodeObjectNotFound, @"Na kartici nije pronađen jedinstveni traženi objekt.");
+        SetFailure(error, TKErrorCodeObjectNotFound, NSLocalizedString(@"card.object", nil));
         return NO;
     }
     *object = candidates[0];
@@ -178,11 +178,11 @@ static NSData *ReadAttribute(CK_SESSION_HANDLE session, CK_OBJECT_HANDLE object,
     CK_ATTRIBUTE attribute = {type, NULL, 0};
     CK_RV status = Module->C_GetAttributeValue(session, object, &attribute, 1);
     if (status != CKR_OK) {
-        ModuleFailure(error, @"Ne mogu očitati svojstvo s kartice", status);
+        ModuleFailure(error, NSLocalizedString(@"card.read-attribute", nil), status);
         return nil;
     }
     if (attribute.ulValueLen == 0 || attribute.ulValueLen > 65536) {
-        SetFailure(error, TKErrorCodeCorruptedData, @"Neočekivana duljina podatka s kartice.");
+        SetFailure(error, TKErrorCodeCorruptedData, NSLocalizedString(@"card.attribute-length", nil));
         return nil;
     }
 
@@ -190,7 +190,7 @@ static NSData *ReadAttribute(CK_SESSION_HANDLE session, CK_OBJECT_HANDLE object,
     attribute.pValue = data.mutableBytes;
     status = Module->C_GetAttributeValue(session, object, &attribute, 1);
     if (status != CKR_OK) {
-        ModuleFailure(error, @"Ne mogu očitati podatak s kartice", status);
+        ModuleFailure(error, NSLocalizedString(@"card.read-data", nil), status);
         return nil;
     }
     data.length = attribute.ulValueLen;
@@ -285,7 +285,7 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
 
 - (NSNumber *)authenticate:(NSString *)pin error:(NSError **)error {
     if (pin.length == 0 || pin.length > 64) {
-        SetFailure(error, TKErrorCodeCanceledByUser, @"PIN nije unesen.");
+        SetFailure(error, TKErrorCodeCanceledByUser, NSLocalizedString(@"card.pin-cancelled", nil));
         return nil;
     }
 
@@ -306,7 +306,7 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
         if (!certificate || ![certificate isEqualToData:self.certificate]) {
             Module->C_CloseSession(session);
             if (certificate) {
-                SetFailure(error, TKErrorCodeTokenNotFound, @"Umetnuta kartica ne odgovara otvorenoj sesiji.");
+                SetFailure(error, TKErrorCodeTokenNotFound, NSLocalizedString(@"card.mismatch", nil));
             }
             return nil;
         }
@@ -316,14 +316,14 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
         if (!encoded) {
             ClearPIN(bytes, sizeof(bytes));
             Module->C_CloseSession(session);
-            SetFailure(error, TKErrorCodeBadParameter, @"Ne mogu prenijeti PIN u Certilia Middleware.");
+            SetFailure(error, TKErrorCodeBadParameter, NSLocalizedString(@"card.pin-encoding", nil));
             return nil;
         }
         CK_RV status = Module->C_Login(session, CKU_USER, (CK_UTF8CHAR *)bytes, strlen(bytes));
         ClearPIN(bytes, sizeof(bytes));
         if (status != CKR_OK) {
             Module->C_CloseSession(session);
-            ModuleFailure(error, @"Autentikacija kartice nije uspjela", status);
+            ModuleFailure(error, NSLocalizedString(@"card.pin-failed", nil), status);
             NSLog(@"CertiliaCTK: card authentication failed with PKCS#11 0x%lX", status);
             return nil;
         }
@@ -337,7 +337,7 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
                  error:(NSError **)error {
     @synchronized([CertiliaCard class]) {
         if (SigningSession == NoSession || authentication.unsignedIntegerValue != AuthenticationNumber) {
-            SetFailure(error, TKErrorCodeAuthenticationNeeded, @"Kartica traži identifikacijski PIN.");
+            SetFailure(error, TKErrorCodeAuthenticationNeeded, NSLocalizedString(@"card.pin-required", nil));
             return nil;
         }
 
@@ -362,11 +362,11 @@ NSData *CertiliaECDSAToDER(NSData *signature) {
         }
         CloseSigningSession();
         if (status != CKR_OK) {
-            ModuleFailure(error, @"Kartica nije potpisala zahtjev", status);
+            ModuleFailure(error, NSLocalizedString(@"card.signature-failed", nil), status);
             return nil;
         }
         if (length != sizeof(signature)) {
-            SetFailure(error, TKErrorCodeCorruptedData, @"Kartica je vratila neočekivan format ECDSA potpisa.");
+            SetFailure(error, TKErrorCodeCorruptedData, NSLocalizedString(@"card.signature-format", nil));
             return nil;
         }
         return [NSData dataWithBytes:signature length:length];
