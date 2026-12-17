@@ -1,0 +1,13 @@
+"app.quit" = "Quit Certilia for Safari";
+"key.label" = "Certilia Gen2 identification key";
+"button.activate" = "Activate Card";
+"button.remove" = "Remove Card";
+"status.inactive" = "Insert your Certilia Gen2 card and click Activate Card.";
+"status.active" = "The card is configured for Safari. Keep it inserted while signing in.";
+"status.working" = "Updating card configuration…";
+"error.extension" = "macOS has not loaded the token extension. Open this app from Applications. If needed, enable Certilia Gen2 CTK under Smart Card Tokens in System Settings.";
+"error.card" = "Insert one Certilia Gen2 card into a connected reader and try again.";
+"error.middleware" = "Could not read the card. Check the reader and that the official Certilia Middleware is installed in Applications.";
+"error.cert" = "The card does not provide a supported ECDSA P-384 identification certificate.";
+"error.activate" = "macOS did not save the card configuration. Close and reopen the app and try again.";
+"error.remove" = "macOS did not remove the card configuration. Close and reopen the app and try again.";

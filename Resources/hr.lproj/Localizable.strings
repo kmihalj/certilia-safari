@@ -1,0 +1,13 @@
+"app.quit" = "Zatvori Certilia for Safari";
+"key.label" = "Certilia Gen2 identifikacijski ključ";
+"button.activate" = "Aktiviraj karticu";
+"button.remove" = "Ukloni karticu";
+"status.inactive" = "Umetni Certilia Gen2 karticu i klikni Aktiviraj karticu.";
+"status.active" = "Kartica je podešena za Safari. Ostavi je u čitaču tijekom prijave.";
+"status.working" = "Ažuriram postavke kartice…";
+"error.extension" = "macOS još nije učitao dodatak. Otvori aplikaciju iz mape Aplikacije. Po potrebi uključi Certilia Gen2 CTK u postavkama proširenja za pametne kartice.";
+"error.card" = "Umetni jednu Certilia Gen2 karticu u spojeni čitač i pokušaj ponovno.";
+"error.middleware" = "Karticu nije moguće očitati. Provjeri čitač i je li službeni Certilia Middleware instaliran u mapi Aplikacije.";
+"error.cert" = "Kartica nema podržani identifikacijski certifikat ECDSA P-384.";
+"error.activate" = "macOS nije spremio postavke kartice. Zatvori i ponovno otvori aplikaciju pa pokušaj ponovno.";
+"error.remove" = "macOS nije uklonio postavke kartice. Zatvori i ponovno otvori aplikaciju pa pokušaj ponovno.";
