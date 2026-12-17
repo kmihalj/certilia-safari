@@ -10,7 +10,7 @@ Aplikacija omogućuje prijavu u Safariju identifikacijskim certifikatom s Certil
 
 ## Instalacija
 
-1. Na GitHubu, prijavljen u svoj račun, otvori izdanje i preuzmi `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub izdanje](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
+1. Otvori GitHub izdanje i preuzmi `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub izdanje](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
 2. Otvori `.dmg` i povuci **Certilia for Safari** u **Applications**. Ako tamo već postoji probna kopija iste aplikacije, zatvori je i zamijeni pri kopiranju.
 3. Otvori **Certilia for Safari** iz mape **Applications**. Ovo je razvojno izdanje s lokalnim potpisom bez Appleove notarizacije. Ako macOS blokira prvo otvaranje, a provjerio si podrijetlo preuzete datoteke, u **Postavke sustava → Privatnost i sigurnost** odobri samo tu aplikaciju preko **Svejedno otvori / Open Anyway**. [Appleove upute za pojedinačno odobrenje](https://support.apple.com/en-us/102445)
 4. Spoji čitač, umetni karticu i klikni **Aktiviraj karticu**. Nakon poruke da je kartica podešena za Safari možeš zatvoriti aplikaciju. Aktivaciju ponovi kad zamijeniš karticu ili obnoviš certifikat.

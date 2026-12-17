@@ -10,7 +10,7 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 
 ## Installation
 
-1. Sign in to GitHub, open the release and download `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub release](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
+1. Open the GitHub release and download `Certilia-for-Safari-0.1.0-arm64.dmg`. [GitHub release](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.0)
 2. Open the `.dmg` and drag **Certilia for Safari** into **Applications**. If a test copy of the same app is already there, quit it and choose **Replace** when copying.
 3. Open **Certilia for Safari** from **Applications**. This preview uses an ad hoc signature and has no Apple notarization. If macOS blocks first launch and you have verified where the file came from, use **System Settings → Privacy & Security → Open Anyway** to approve this individual app. [Apple's instructions for approving one app](https://support.apple.com/en-us/102445)
 4. Connect your reader, insert your card and click **Activate Card**. Once the app says the card is configured for Safari, you can quit it. Activate the card again after replacing the card or renewing its certificate.
