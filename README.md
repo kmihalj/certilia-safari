@@ -16,3 +16,9 @@ brew install p11-kit pkgconf
 ```
 
 The build prints the path to the locally signed app. Move it to Applications and open it there. To build the disk image and its SHA-256 checksum, run `./package.sh ./dist`. Certilia Middleware is required at runtime and is available separately. [Official Certilia downloads](https://www.certilia.com/preuzimanja)
+
+## Contributing and licence
+
+Read the [contribution guide](CONTRIBUTING.md) or [upute za doprinos](CONTRIBUTING_hr.md). Support the project through [GitHub Sponsors](https://github.com/sponsors/kmihalj).
+
+Copyright © 2026 Krešimir Mihalj. Licensed under the [EUPL 1.2](LICENSE). The separately installed Certilia Middleware is provided by AKD under its own terms.
