@@ -8,6 +8,8 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 
 [Certilia for Safari 0.1.5](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.5) · [Download the DMG for Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.5/Certilia-for-Safari-0.1.5-arm64.dmg)
 
+![Certilia for Safari About window](docs/screenshots/about-en.png)
+
 ## Requirements
 
 - An Apple Silicon Mac with macOS 26 or later. This release was tested on macOS 27.2.1 with Certilia Middleware 3.9.14.

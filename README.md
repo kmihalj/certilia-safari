@@ -12,6 +12,8 @@ Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certil
 - [Sva izdanja](https://github.com/kmihalj/certilia-safari/releases)
 - [Upute za doprinos projektu](CONTRIBUTING_hr.md)
 
+![Prozor „O programu” u aplikaciji Certilia for Safari](docs/screenshots/about-hr.png)
+
 ## Izgradnja iz izvornog koda
 
 Potreban je Apple Silicon Mac s macOS-om 26 ili novijim, Xcode i Homebrew.
