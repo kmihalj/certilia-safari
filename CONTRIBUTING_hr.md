@@ -20,6 +20,6 @@ Dobrodošle su prijave grešaka, ispravci dokumentacije, prijevodi i usmjerene i
    ./package.sh ./dist
    ```
 
-4. Izmjene aktivacije ili autentikacije provjeri na testnom Macu s karticom koju smiješ koristiti. Provjeri aktivaciju, odabir klijentskog certifikata u Safariju i gumb **Ukloni karticu**. Opiši koje si korake provjerio i priloži snimke zaslona za vidljive izmjene.
+4. Izmjene prijave karticom provjeri na testnom Macu s karticom koju smiješ koristiti. Provjeri naredbe **Omogući prijavu karticom** i **Isključi prijavu karticom** te odabir klijentskog certifikata u podržanom pregledniku. Opiši koje si korake provjerio i priloži snimke zaslona za vidljive izmjene.
 
 Šalji samo rad za koji imaš pravo dati doprinos. Prihvaćeni doprinosi distribuiraju se pod [licencijom EUPL 1.2](LICENSE).

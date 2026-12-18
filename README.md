@@ -2,11 +2,11 @@
 
 [English version](README.en.md)
 
-Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certilia Gen2 kartice u **Safariju, Google Chromeu i Microsoft Edgeu**. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Jedna aktivacija kartice vrijedi za sva tri preglednika. Privatni ključ ostaje na kartici.
+Aplikacija omogućuje prijavu na macOS-u identifikacijskim certifikatom s Certilia Gen2 kartice u **Safariju, Google Chromeu i Microsoft Edgeu**. Koristi CryptoTokenKit i službeni Certilia Middleware instaliran na Macu. Dovoljno je jednom omogućiti prijavu za sva tri preglednika. Privatni ključ ostaje na kartici.
 
 ## Zadnje izdanje
 
-[Certilia for Safari 0.1.4](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.4) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.4/Certilia-for-Safari-0.1.4-arm64.dmg)
+[Certilia for Safari 0.1.5](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.5) · [Preuzmi DMG za Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.5/Certilia-for-Safari-0.1.5-arm64.dmg)
 
 - [Upute za instalaciju i korištenje](README.hr.md)
 - [Sva izdanja](https://github.com/kmihalj/certilia-safari/releases)

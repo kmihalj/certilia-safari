@@ -2,11 +2,11 @@
 
 [Croatian version - Hrvatska verzija](README.hr.md)
 
-Use the identification certificate on a Certilia Gen2 card to sign in to websites on macOS in **Safari, Google Chrome, and Microsoft Edge**. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available through macOS. One card activation covers all three browsers. The private key stays on the card.
+Use the identification certificate on a Certilia Gen2 card to sign in to websites on macOS in **Safari, Google Chrome, and Microsoft Edge**. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available through macOS. Enable card sign-in once for all three browsers. The private key stays on the card.
 
 ## Latest release
 
-[Certilia for Safari 0.1.4](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.4) · [Download the DMG for Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.4/Certilia-for-Safari-0.1.4-arm64.dmg)
+[Certilia for Safari 0.1.5](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.5) · [Download the DMG for Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.5/Certilia-for-Safari-0.1.5-arm64.dmg)
 
 ## Requirements
 
@@ -21,11 +21,11 @@ Use the identification certificate on a Certilia Gen2 card to sign in to website
 1. Download the DMG from the [Latest release](#latest-release) section.
 2. If you are updating an installed copy, first choose **Quit Certilia for Safari** from the app menu or the card icon's menu. Then open the `.dmg`, drag **Certilia for Safari** into **Applications**, and choose **Replace**.
 3. Open **Certilia for Safari** from **Applications**. The app checks whether it can load AKD Certilia Middleware. You can leave the Certilia Client window closed.
-4. Connect your reader, insert your card and click **Activate Card**. Once the app confirms activation, you can close the window. Activate the card again after replacing the card or renewing its certificate.
+4. Connect your reader, insert your card and click **Enable Card Sign-In**. Once the app confirms the card is ready for sign-in, you can close the window. Repeat this step if you replace the card or renew its certificate.
 
 ## Menu bar
 
-While the app is running, the card icon in the macOS menu bar offers **Open Window**, **Activate Card**, **Remove Card**, **About**, and **Quit Certilia for Safari**. Closing the window leaves the app available from the icon. Choosing **Quit Certilia for Safari** exits the app and preserves your card configuration.
+While the app is running, the card icon in the macOS menu bar offers **Open Window**, **Enable Card Sign-In**, **Disable Card Sign-In**, **About**, and **Quit Certilia for Safari**. Closing the window leaves the app available from the icon. Choosing **Quit Certilia for Safari** exits the app and preserves your card configuration.
 
 If Finder reports that an older copy is in use, finish any sign-in currently underway and quit the app with **⌘Q**. If Finder still reports that the copy is in use, stop the `CertiliaCTK` process in **Activity Monitor**, then retry replacing the app from the DMG.
 
@@ -42,12 +42,12 @@ The app follows the Croatian or English language preference in macOS. To set the
 
 ## If the browser does not offer a certificate
 
-- Check that Certilia Client can see the card. Leave one supported card inserted and click **Activate Card** again.
+- Check that Certilia Client can see the card. Leave one supported card inserted and click **Enable Card Sign-In** again.
 - Try a fresh private window or quit and reopen the browser. If the app says macOS has not loaded the extension, check **Smart Card Readers** under **System Settings → General → Login Items & Extensions**. [Apple's extension settings guide](https://support.apple.com/en-euro/guide/mac-help/mtusr003/27/mac/27)
 
 ## Uninstalling
 
-Click **Remove Card** in the app, quit it and move it to Trash. This removes the extension's configuration for your macOS user account. You can continue to use Certilia Middleware.
+Click **Disable Card Sign-In** in the app, quit it and move it to Trash. This removes the extension's configuration for your macOS user account. You can continue to use Certilia Middleware.
 
 ## Build from source
 

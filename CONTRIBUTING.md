@@ -20,6 +20,6 @@ Bug reports, documentation fixes, translations, and focused code changes are wel
    ./package.sh ./dist
    ```
 
-4. For changes to activation or authentication, use a test Mac and a card you are authorised to use. Check activation, Safari client-certificate selection, and **Remove Card**. Describe which steps you could test and include screenshots for visible changes.
+4. For changes to card sign-in, use a test Mac and a card you are authorised to use. Check **Enable Card Sign-In**, client certificate selection in a supported browser, and **Disable Card Sign-In**. Describe which steps you could test and include screenshots for visible changes.
 
 Submit only work you have the right to contribute. Accepted contributions are distributed under the project's [EUPL 1.2 licence](LICENSE).
