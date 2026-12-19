@@ -14,6 +14,9 @@
 
 1. Open the Firefox profile you normally use. Type `about:preferences#privacy` in the address bar and press Return. This opens **Privacy and security**.
 2. Under **Connection and software security**, select **Advanced settings**. Under **Certificates**, choose **Manage security devices**. In older Firefox versions, **Certificates** is on the **Privacy & Security** page and the button may be labelled **Security Devices**. [Mozilla's guide to Firefox PKCS#11 module settings](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/pkcs11#using_the_firefox_preferences_dialog_to_install_pkcs_11_modules)
+
+   ![Manage security devices button in the Certificates section](screenshots/firefox-security-devices-en.png)
+
 3. In **Device Manager**, check the list of modules. If a module with the path below is already listed, proceed to testing sign-in. Otherwise, click **Load**.
 4. Enter `Certilia` in **Module Name**. Paste the full path into **Module filename**. [AKD's Firefox manual in Croatian (PDF)](https://www.certilia.com/uploads/Certilia_Middleware_Upute_za_Firefox_HR_1_3_fe6aef6974.pdf)
 
@@ -21,7 +24,11 @@
    /Applications/CertiliaMiddleware.app/Contents/pkcs11/libCertiliaPkcs11.dylib
    ```
 
+   ![Load PKCS#11 Device Driver dialog with the Certilia module name and filename entered](screenshots/firefox-load-module-en.png)
+
 5. Click **OK**. Expand **Certilia** in the list and check that the reader or card appears. Firefox saves the module in that profile.
+
+   ![The loaded Certilia module selected in Device Manager](screenshots/firefox-device-manager-en.png)
 
 ## 3. Test card sign-in
 

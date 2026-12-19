@@ -14,6 +14,9 @@
 
 1. Otvori Firefox profil koji inače koristiš. U adresnu traku upiši `about:preferences#privacy` i pritisni Enter. Time se otvara stranica **Privatnost i sigurnost**.
 2. U odjeljku **Sigurnost veze i softvera** klikni **Napredne postavke**. Pod **Certifikati** odaberi **Upravljaj sigurnosnim uređajima**. U starijim verzijama Firefoxa odjeljak **Certifikati** nalazi se na stranici **Privatnost i sigurnost**, a gumb se može zvati **Sigurnosni uređaji**. [Mozillin opis postavki modula PKCS#11](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/pkcs11#using_the_firefox_preferences_dialog_to_install_pkcs_11_modules)
+
+   ![Gumb „Upravljaj sigurnosnim uređajima” u odjeljku „Certifikati”](screenshots/firefox-security-devices-hr.png)
+
 3. U **Upravljaču uređaja** provjeri popis modula. Ako je modul s donje putanje već na popisu, prijeđi na provjeru prijave. Inače klikni **Učitaj**.
 4. U polje **Ime modula** upiši `Certilia`. U polje **Ime datoteke modula** zalijepi cijelu putanju. [AKD-ove upute za Firefox (PDF)](https://www.certilia.com/uploads/Certilia_Middleware_Upute_za_Firefox_HR_1_3_fe6aef6974.pdf)
 
@@ -21,7 +24,11 @@
    /Applications/CertiliaMiddleware.app/Contents/pkcs11/libCertiliaPkcs11.dylib
    ```
 
+   ![Dijalog za učitavanje PKCS#11 modula s upisanim nazivom Certilia i putanjom do datoteke](screenshots/firefox-load-module-hr.png)
+
 5. Potvrdi s **U redu**. Proširi **Certilia** na popisu i provjeri prikazuje li se čitač ili kartica. Firefox pamti modul u tom profilu.
+
+   ![Učitani modul Certilia odabran u Upravljaču uređaja](screenshots/firefox-device-manager-hr.png)
 
 ## 3. Provjeri prijavu karticom
 
