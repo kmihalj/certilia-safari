@@ -4,6 +4,8 @@
 
 Use the identification certificate on a Certilia Gen2 card to sign in to websites on macOS in **Safari, Google Chrome, and Microsoft Edge**. Certilia Middleware communicates with the card, and CryptoTokenKit makes the identity available through macOS. Enable card sign-in once for all three browsers. The private key stays on the card.
 
+**Firefox** can use the official AKD Certilia Middleware directly. Certilia for Safari is not required. [Card sign-in in Firefox – step by step](docs/firefox_en.md)
+
 ## Latest release
 
 [Certilia for Safari 0.1.5](https://github.com/kmihalj/certilia-safari/releases/tag/v0.1.5) · [Download the DMG for Apple Silicon](https://github.com/kmihalj/certilia-safari/releases/download/v0.1.5/Certilia-for-Safari-0.1.5-arm64.dmg)
