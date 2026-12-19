@@ -32,9 +32,9 @@
 
 ## 3. Test card sign-in
 
-1. Leave the card in the reader and open a service that accepts Certilia card sign-in. In Croatia's e-Građani system, choose the appropriate Certilia credential and then **Certilia kartica**. On Kosjenka, choose **Autentikacija putem certifikata** (Certificate authentication). [gov.hr](https://gov.hr/) · [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form)
+1. Leave the card in the reader and open gov.hr in Firefox. When signing in to Croatia's e-Građani system, choose the appropriate Certilia credential and then **Certilia kartica**. [gov.hr](https://gov.hr/)
 2. If Firefox prompts you to choose a certificate, select the card's **identification certificate**. When the Certilia security device prompts for a PIN or password, enter the card's **identification PIN**.
-3. Check that the service opens. On Kosjenka, reaching the new-password form confirms that certificate authentication succeeded.
+3. Check that you are signed in to the selected e-Građani service.
 
 ## Troubleshooting
 

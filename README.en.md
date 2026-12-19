@@ -39,10 +39,9 @@ The app follows the Croatian or English language preference in macOS. To set the
 
 ## Signing in
 
-1. Keep the card inserted and open the service in Safari, Chrome, or Edge. On Kosjenka, click **Autentikacija putem certifikata**. In Croatia's e-Građani system, select the appropriate Certilia credential and then **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
+1. Keep the card inserted and open gov.hr in Safari, Chrome, or Edge. When signing in to Croatia's e-Građani system, select the appropriate Certilia credential and then **Certilia kartica**. [gov.hr](https://gov.hr/)
 2. When the browser asks for a certificate, choose the Certilia identification certificate and confirm your choice.
 3. Enter the card's **identification PIN** in the macOS dialog. The field may be labelled **Password**. The service may request more than one signature, in which case macOS can prompt more than once.
-4. On Kosjenka, reaching the new-password form confirms that certificate authentication worked.
 
 ## If the browser does not offer a certificate
 

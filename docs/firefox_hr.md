@@ -32,9 +32,9 @@
 
 ## 3. Provjeri prijavu karticom
 
-1. Ostavi karticu u čitaču i u Firefoxu otvori uslugu koja prihvaća prijavu Certilia karticom. U e-Građanima odaberi odgovarajuću vjerodajnicu Certilia i zatim **Certilia kartica**. Na Kosjenki odaberi **Autentikacija putem certifikata**. [gov.hr](https://gov.hr/) · [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form)
+1. Ostavi karticu u čitaču i otvori gov.hr u Firefoxu. Pri prijavi u e-Građane odaberi odgovarajuću Certilia vjerodajnicu i zatim **Certilia kartica**. [gov.hr](https://gov.hr/)
 2. Ako Firefox ponudi izbor, odaberi **identifikacijski certifikat** s kartice. Kad dijalog sigurnosnog uređaja Certilia zatraži PIN ili lozinku, unesi **identifikacijski PIN kartice**.
-3. Provjeri je li se otvorila usluga. Na Kosjenki otvaranje obrasca za novu zaporku potvrđuje da je provjera identiteta certifikatom uspjela.
+3. Provjeri jesi li prijavljen u odabranu uslugu e-Građani.
 
 ## Ako zapne
 

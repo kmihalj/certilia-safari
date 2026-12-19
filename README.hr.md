@@ -39,10 +39,9 @@ Aplikacija se prikazuje na hrvatskom ili engleskom prema jezičnim postavkama ma
 
 ## Prijava
 
-1. Ostavi karticu u čitaču i otvori uslugu u Safariju, Chromeu ili Edgeu. Na Kosjenki klikni **Autentikacija putem certifikata**. U e-Građanima odaberi odgovarajuću Certilia vjerodajnicu i opciju **Certilia kartica**. [Kosjenka](https://kosjenka.srce.hr/ldap/user/zaporka-x509-form) · [gov.hr](https://gov.hr/)
+1. Ostavi karticu u čitaču i otvori gov.hr u Safariju, Chromeu ili Edgeu. Pri prijavi u e-Građane odaberi odgovarajuću Certilia vjerodajnicu i opciju **Certilia kartica**. [gov.hr](https://gov.hr/)
 2. Kad preglednik zatraži certifikat, odaberi Certilia identifikacijski certifikat i potvrdi odabir.
 3. U sistemski dijalog upiši **identifikacijski PIN kartice**. Polje se može zvati **Zaporka**. Usluga može zatražiti više od jednog potpisa pa se PIN dijalog može ponoviti.
-4. Na Kosjenki je za probu dovoljno da se otvori obrazac za novu zaporku.
 
 ## Ako preglednik ne ponudi certifikat
 
